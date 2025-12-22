@@ -265,7 +265,7 @@ class Unit2Wav_VAE(nn.Module):
         if self.n_spk is not None and self.n_spk > 1:
             if spk_mix_dict is not None:
                 for k, v in spk_mix_dict.items():
-                    spk_id_torch = torch.LongTensor(np.array([[k]])).to(units.device)
+                    spk_id_torch = torch.LongTensor(np.array([[k]])).to(input_mel.device)
                     target_cond = target_cond + v * self.spk_embed(spk_id_torch - 1)
             else:
                 target_cond = target_cond + self.spk_embed(output_spk_id - 1)
